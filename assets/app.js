@@ -30,7 +30,7 @@
     const mainPdf = $('header a.button', doc)?.getAttribute('href') || '';
     const final = $('.final', doc)?.innerHTML || '';
     const docs = new Map();
-    const sections = [...doc.querySelectorAll('section')].map(s => {
+    const sections = [...doc.querySelectorAll('section[id]')].map(s => {
       const num = $('.secno', s)?.textContent.replace('.', '').trim() || '';
       const h2 = $('h2', s);
       let title = [...h2.childNodes].filter(n => !(n.nodeType === 1 && n.classList.contains('secno')))
