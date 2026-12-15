@@ -101,6 +101,9 @@ footer{padding:2rem 0 4rem;color:var(--muted);font-size:.85rem;text-align:center
 :root[data-theme="dark"] .a19-nr{color:#ff6b7d}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .a19-nr{color:#ff6b7d}}
 .a19-name{font-weight:650}
+.a19-act{font-size:13px;font-weight:400;color:var(--muted);white-space:nowrap}
+.a19-more{margin:0;padding:2px 14px 12px;font-size:15px;font-weight:700}
+.a19-more a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
 .a19-open .a19-name{font-style:italic;font-weight:500}
 .a19-wrap:hover .a19-track,.a19-wrap:focus-within .a19-track,.a19-wrap.a19-paused .a19-track{animation-play-state:paused}
 @keyframes a19-marquee{to{transform:translateX(-50%)}}
