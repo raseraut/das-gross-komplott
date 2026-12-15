@@ -277,7 +277,7 @@ main{padding-bottom:1rem}
 </section>
 <section class="point" id="anlage19"><div class="kicker">Personenübersicht</div><h2>Anlage 19 · 73 Amtspersonen</h2><p>Ihre Zuordnungen und Vorwürfe bleiben als solche kenntlich.</p><a href="assets/dokumente/Anlage_19_Original_ohne_QR.png"><img class="photo" loading="lazy" src="assets/dokumente/Anlage_19_Vorschau.jpg" alt="Anlage 19"/></a></section>
 
-<footer><p><img src="https://hits.sh/das-grosse-komplott.com.svg?label=Besucher&amp;color=8a1c1c" alt="Besucherzähler" width="110" height="20" referrerpolicy="no-referrer"></p>DAS GROSSE KOMPLOTT<p><a href="datenschutz.html">Datenschutzerklärung</a></p></footer>
+<footer><p id="dgk-zaehler"></p>DAS GROSSE KOMPLOTT<p><a href="datenschutz.html">Datenschutzerklärung</a></p></footer>
 </main>
 </div>
 <script>
@@ -305,6 +305,31 @@ main{padding-bottom:1rem}
     links.forEach(a => a.classList.toggle('on', a === on));
   };
   addEventListener('scroll', spy, { passive: true }); spy();
+})();
+</script>
+<script>
+/* Besucherzähler: zählt weiter alle Aufrufe, ist aber nur für den Betreiber sichtbar.
+   Freischalten einmalig im Browser des Betreibers: Startseite mit ?owner=SCHLÜSSEL öffnen.
+   Wieder ausschalten: ?owner=off */
+(() => {
+  const URL_ = 'https://hits.sh/das-grosse-komplott.com.svg?label=Besucher&color=8a1c1c';
+  const HASH = '9e0f0839edfbfbbe96b6b412d03b8ab96c94c727d8ec052046508eabbd7c173c', KEY = 'dgk-owner', box = document.getElementById('dgk-zaehler');
+  const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  const show = () => {
+    const i = new Image(); i.src = URL_; i.alt = 'Besucherzähler'; i.width = 110; i.height = 20;
+    i.referrerPolicy = 'no-referrer'; box.appendChild(i);
+  };
+  const count = () => { const i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = URL_; };
+  const go = async () => {
+    const q = new URLSearchParams(location.search).get('owner');
+    try {
+      if (q === 'off') localStorage.removeItem(KEY);
+      else if (q && hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(q))) === HASH) localStorage.setItem(KEY, HASH);
+    } catch (e) {}
+    let owner = false; try { owner = localStorage.getItem(KEY) === HASH; } catch (e) {}
+    owner ? show() : count();
+  };
+  go();
 })();
 </script>
 </body>
